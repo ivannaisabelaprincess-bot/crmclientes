@@ -1,0 +1,83 @@
+const Productos = require("../models/Productos.js");
+const multer = require("multer");
+const shortid = require("shortid");
+
+const configurationMulter = {
+    storage: fileStorage = multer.diskStorage({
+        destination: function (req, file, cb) {
+            cb(null, __dirname + '../../uploads/');
+        },
+        filename: function (req, file, cb) {
+            const extension = file.mimetype.split('/')[1];
+            cb(null, `${shortid.generate()}.${extension}`);
+        }
+    }),
+    fileFilter(req, file, cb) {
+        if (file.mimetype == "image/jpeg" || file.mimetype == "image/png") {
+            cb(null, true);
+        } else {
+            cb(new Error('Formato no válido'));
+        }
+    }
+};
+
+const upload = multer(configurationMulter).single('imagen');
+
+// sube un archivo
+exports.subirArchivo = (req, res, next) => {
+    upload(req, res, function (error) {
+        if (error) {
+            res.json({ mensaje: error });
+        }
+        return next();
+    });
+};
+
+exports.mostrar_productos = async (req, res, next) => {
+    try {
+        const productos = await Productos.find({});
+        res.json(productos);
+    } catch (error) {
+        console.log("error", error);
+        next();
+    }
+};
+
+exports.nuevo_producto = async (req, res, next) => {
+    const nuevoproducto = new Productos(req.body);
+    try {
+        if (req.file && req.file.filename) {
+            nuevoproducto.imagen = req.file.filename;
+        }
+        await nuevoproducto.save();
+        res.json("Producto agregado exitosamente :D");
+    } catch (error) {
+        console.log("error", error);
+        next();
+    }
+};
+
+exports.actualizar_producto = async (req, res, next) => {
+    try {
+        let productoActualizado = { ...req.body };
+
+        if (req.file && req.file.filename) {
+            productoActualizado.imagen = req.file.filename;
+        } else {
+            const productoAnterior = await Productos.findById(req.params.idProducto);
+            if (productoAnterior && productoAnterior.imagen) {
+                productoActualizado.imagen = productoAnterior.imagen;
+            }
+        }
+
+        const producto = await Productos.findOneAndUpdate(
+            { _id: req.params.idProducto },
+            productoActualizado,
+            { new: true }
+        );
+        res.json(producto);
+    } catch (error) {
+        console.log("error", error);
+        next();
+    }
+};

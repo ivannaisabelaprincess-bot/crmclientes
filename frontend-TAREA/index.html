@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de clientes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f8;
+            margin: 0;
+            color: #222;
+        }
+
+        main { 
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000014;
+        }
+
+        h1 { margin-top: 0; color: #193b69; }
+        .descripcion { color: #666; }
+
+        button {
+            padding: 10px 16px;
+            background: #2166ae;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover { background: #174e88; }
+
+        #listaClientes {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .cliente {
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 1px solid #dfe4eb;
+            border-left: 4px solid #2166ae;
+            border-radius: 6px;
+        }
+
+        .cliente h2 { font-size: 18px; margin: 0 0 9px; }
+        .cliente p { margin: 5px 0; font-size: 14px; }
+        #mensaje, #contador { color: #555; }
+
+        @media (max-width: 750px) {
+            main { margin: 15px; padding: 18px; }
+        }
+    </style>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Listado de clientes</h1>
+        <p class="descripcion">Clientes registrados en la base de datos MongoDB.</p>
+        <button id="btnActualizar" type="button">Actualizar lista</button>
+        <p id="contador"></p>
+        <p id="mensaje" role="status" aria-live="polite">Cargando clientes...</p>
+        <ul id="listaClientes"></ul>
+    </main>
+</body>
+</html>
