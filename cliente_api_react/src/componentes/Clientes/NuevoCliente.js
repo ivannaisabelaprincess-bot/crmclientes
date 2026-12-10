@@ -12,7 +12,7 @@ const NuevoCliente = () => {
         telefono: ""
     });
 
-    const [archivo, guardarArchivo] = useState("");
+    const [archivo, guardarArchivo] = useState(null);
 
     const leerDatos = (e) => {
         guardarCliente({
