@@ -49,3 +49,33 @@ exports.actualizar_cliente = async (req, res, next) => {
         next(error);
     }
 };
+
+exports.mostrar_clientes_por_id = async (req, res, next) => {
+    try {
+        const cliente = await Clientes.findById(req.params.idCliente);
+        if (!cliente) {
+            return res.status(404).json({ mensaje: "Este cliente no existe" });
+        }
+        return res.json(cliente);
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};
+
+exports.eliminar_cliente = async (req, res, next) => {
+    try {
+        const cliente = await Clientes.findOneAndDelete({
+            _id: req.params.idCliente
+        });
+        if (!cliente) {
+            return res.status(404).json({ mensaje: "Este cliente no existe" });
+        }
+        res.json({
+            mensaje: "ESTE CLIENTE HA SIDO ELIMINADO :("
+        });
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};

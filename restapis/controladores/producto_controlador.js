@@ -44,6 +44,19 @@ exports.mostrar_productos = async (req, res, next) => {
     }
 };
 
+exports.mostrar_producto_por_id = async (req, res, next) => {
+    try {
+        const producto = await Productos.findById(req.params.idProductos);
+        if (!producto) {
+            return res.status(404).json({ mensaje: "Ese producto no existe" });
+        }
+        return res.json(producto);
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};
+
 exports.nuevo_producto = async (req, res, next) => {
     const nuevoproducto = new Productos(req.body);
     try {
@@ -78,6 +91,23 @@ exports.actualizar_producto = async (req, res, next) => {
             { returnDocument: "after" }
         );
         res.json(producto);
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};
+
+exports.eliminar_producto = async (req, res, next) => {
+    try {
+        const producto = await Productos.findOneAndDelete({
+            _id: req.params.idProductos
+        });
+        if (!producto) {
+            return res.status(404).json({ mensaje: "Ese producto no existe" });
+        }
+        res.json({
+            mensaje: "ESTE PRODUCTO HA SIDO ELIMINADO :("
+        });
     } catch (error) {
         console.log("error", error);
         next(error);

@@ -11,6 +11,7 @@ module.exports = function () {
 
     // Clientes
     router.get("/clientes", cliente_controlador.mostrar_clientes);
+    router.get('/clientes/:idCliente', cliente_controlador.mostrar_clientes_por_id)
     router.post(
         "/clientes",
         producto_controlador.subirArchivo,
@@ -22,6 +23,8 @@ module.exports = function () {
         cliente_controlador.actualizar_cliente
     );
 
+    router.delete("/clientes/:idCliente", cliente_controlador.eliminar_cliente)
+
     // Productos
     router.get("/productos", async (request, response) => {
         try {
@@ -31,12 +34,14 @@ module.exports = function () {
             console.log("error", error);
         }
     });
+    router.get("/productos/:idProductos", producto_controlador.mostrar_producto_por_id);
     router.post(
         "/productos",
         producto_controlador.subirArchivo,
         producto_controlador.nuevo_producto
     );
     router.put("/productos/:idProductos", producto_controlador.subirArchivo, producto_controlador.actualizar_producto);
+    router.delete("/productos/:idProductos", producto_controlador.eliminar_producto);
 
     // Pedidos
     router.get("/pedidos", pedido_controlador.mostrar_pedidos);
