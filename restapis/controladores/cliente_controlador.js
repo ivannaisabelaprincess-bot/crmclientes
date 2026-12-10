@@ -6,7 +6,7 @@ exports.mostrar_clientes = async (req, res, next) => {
         res.json(clientes);
     } catch (error) {
         console.log("error", error);
-        next();
+        next(error);
     }
 };
 
@@ -20,31 +20,32 @@ exports.nuevo_cliente = async (req, res, next) => {
         res.json("Cliente agregado exitosamente :D");
     } catch (error) {
         console.log("error", error);
-        next();
+        next(error);
     }
 };
 
 exports.actualizar_cliente = async (req, res, next) => {
     try {
+        const { idCliente } = req.params;
         let clienteActualizado = { ...req.body };
 
         if (req.file && req.file.filename) {
             clienteActualizado.imagen = req.file.filename;
         } else {
-            const clienteAnterior = await Clientes.findById(req.params.idCliente);
+            const clienteAnterior = await Clientes.findById(idCliente);
             if (clienteAnterior && clienteAnterior.imagen) {
                 clienteActualizado.imagen = clienteAnterior.imagen;
             }
         }
 
         const cliente = await Clientes.findOneAndUpdate(
-            { _id: req.params.idCliente },
+            { _id: idCliente },
             clienteActualizado,
-            { new: true }
+            { returnDocument: "after" }
         );
         res.json(cliente);
     } catch (error) {
         console.log("error", error);
-        next();
+        next(error);
     }
 };

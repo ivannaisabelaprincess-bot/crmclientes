@@ -36,6 +36,7 @@ module.exports = function () {
         producto_controlador.subirArchivo,
         producto_controlador.nuevo_producto
     );
+    router.put("/productos/:idProductos", producto_controlador.subirArchivo, producto_controlador.actualizar_producto);
 
     // Pedidos
     router.get("/pedidos", pedido_controlador.mostrar_pedidos);

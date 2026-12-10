@@ -1,33 +1,34 @@
+const path = require("path");
 const Productos = require("../models/Productos.js");
 const multer = require("multer");
 const shortid = require("shortid");
 
 const configurationMulter = {
-    storage: fileStorage = multer.diskStorage({
+    storage: multer.diskStorage({
         destination: function (req, file, cb) {
-            cb(null, __dirname + '../../uploads/');
+            cb(null, path.join(__dirname, "../uploads"));
         },
         filename: function (req, file, cb) {
-            const extension = file.mimetype.split('/')[1];
+            const extension = file.mimetype.split("/")[1];
             cb(null, `${shortid.generate()}.${extension}`);
         }
     }),
     fileFilter(req, file, cb) {
-        if (file.mimetype == "image/jpeg" || file.mimetype == "image/png") {
+        if (file.mimetype === "image/jpeg" || file.mimetype === "image/png") {
             cb(null, true);
         } else {
-            cb(new Error('Formato no válido'));
+            cb(new Error("Formato no válido"));
         }
     }
 };
 
-const upload = multer(configurationMulter).single('imagen');
+const upload = multer(configurationMulter).single("imagen");
 
 // sube un archivo
 exports.subirArchivo = (req, res, next) => {
     upload(req, res, function (error) {
         if (error) {
-            res.json({ mensaje: error });
+            return res.status(400).json({ mensaje: error.message || "Error al subir el archivo" });
         }
         return next();
     });
@@ -39,7 +40,7 @@ exports.mostrar_productos = async (req, res, next) => {
         res.json(productos);
     } catch (error) {
         console.log("error", error);
-        next();
+        next(error);
     }
 };
 
@@ -53,31 +54,32 @@ exports.nuevo_producto = async (req, res, next) => {
         res.json("Producto agregado exitosamente :D");
     } catch (error) {
         console.log("error", error);
-        next();
+        next(error);
     }
 };
 
 exports.actualizar_producto = async (req, res, next) => {
     try {
+        const { idProductos } = req.params;
         let productoActualizado = { ...req.body };
 
         if (req.file && req.file.filename) {
             productoActualizado.imagen = req.file.filename;
         } else {
-            const productoAnterior = await Productos.findById(req.params.idProducto);
+            const productoAnterior = await Productos.findById(idProductos);
             if (productoAnterior && productoAnterior.imagen) {
                 productoActualizado.imagen = productoAnterior.imagen;
             }
         }
 
         const producto = await Productos.findOneAndUpdate(
-            { _id: req.params.idProducto },
+            { _id: idProductos },
             productoActualizado,
-            { new: true }
+            { returnDocument: "after" }
         );
         res.json(producto);
     } catch (error) {
         console.log("error", error);
-        next();
+        next(error);
     }
 };
