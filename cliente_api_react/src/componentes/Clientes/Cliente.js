@@ -32,4 +32,5 @@ const Cliente = ({ cliente }) => {
     );
 };
 
+
 export default Cliente;
