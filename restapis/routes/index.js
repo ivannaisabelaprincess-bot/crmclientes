@@ -5,6 +5,7 @@ const Pedidos = require('../models/Pedidos');
 const cliente_controlador = require('../controladores/cliente_controlador');
 const producto_controlador = require('../controladores/producto_controlador');
 const pedido_controlador = require('../controladores/pedido_controlador');
+const usuario_controlador = require('../controladores/usuario_controlador');
 const router = express.Router();
 
 module.exports = function () {
@@ -46,6 +47,9 @@ module.exports = function () {
     // Pedidos
     router.get("/pedidos", pedido_controlador.mostrar_pedidos);
     router.post("/pedidos", pedido_controlador.nuevo_pedido);
+
+    router.post('/crear-usuario', usuario_controlador.RegistrarUsuario);
+    router.post('/autenticar-usuario', usuario_controlador.autenticarUsuario);
 
     return router;
 };
