@@ -1,10 +1,6 @@
 import React, { createContext, useState, useEffect } from "react";
 
 export const AuthContext = createContext();
-
-/**
- * Decodifica el payload de un JWT (soporta caracteres UTF-8 como tildes y ñ).
- */
 function decodificarToken(token) {
   try {
     const partes = token.split(".");

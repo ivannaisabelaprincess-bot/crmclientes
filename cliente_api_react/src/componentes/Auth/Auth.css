@@ -41,34 +41,6 @@
     linear-gradient(135deg, #fffafb 0%, #faedf1 52%, #f9f1e6 100%);
 }
 
-/* Destellos suaves de fondo */
-.auth-page::before,
-.auth-page::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.auth-page::before {
-  width: 44rem;
-  height: 44rem;
-  top: -14rem;
-  right: -12rem;
-  border: 1px solid rgba(201, 155, 82, 0.22);
-  background: radial-gradient(circle, rgba(230, 203, 153, 0.16) 0%, transparent 70%);
-}
-
-.auth-page::after {
-  width: 38rem;
-  height: 38rem;
-  bottom: -14rem;
-  left: -10rem;
-  border: 1px solid rgba(201, 115, 140, 0.2);
-  background: radial-gradient(circle, rgba(201, 115, 140, 0.14) 0%, transparent 70%);
-}
-
 /* Reset de reglas globales de app.css dentro de .auth-page */
 .auth-page form {
   width: 100%;
