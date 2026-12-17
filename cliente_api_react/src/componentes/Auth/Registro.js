@@ -134,46 +134,6 @@ const Registro = () => {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        {/* Panel decorativo izquierdo */}
-        <aside className="auth-brand-panel">
-          <div className="auth-brand-top">
-            <div className="auth-emblem">
-              <span className="auth-emblem-dot"></span>
-              <span>CRM Clientes</span>
-            </div>
-
-            <h1 className="auth-brand-title">
-              Crea tu cuenta y <em>comienza hoy</em>
-            </h1>
-            <p className="auth-brand-subtitle">
-              Únete al administrador de clientes para registrar contactos,
-              gestionar productos y dar seguimiento a cada pedido.
-            </p>
-
-            <div className="auth-gold-divider"></div>
-
-            <ul className="auth-highlights">
-              <li>
-                <span className="auth-bullet-dot"></span>
-                <span>Registro rápido conectado a MongoDB</span>
-              </li>
-              <li>
-                <span className="auth-bullet-dot"></span>
-                <span>Contraseña protegida con cifrado bcrypt</span>
-              </li>
-              <li>
-                <span className="auth-bullet-dot"></span>
-                <span>Acceso inmediato al CRM tras registrarte</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="auth-brand-footer">
-            <span>CRM Administrador de Clientes &bull; Nuevo Usuario</span>
-          </div>
-        </aside>
-
-        {/* Panel de formulario derecho */}
         <section className="auth-form-panel">
           <nav className="auth-tabs" aria-label="Navegación de acceso">
             <Link to="/iniciar-sesion" className="auth-tab">

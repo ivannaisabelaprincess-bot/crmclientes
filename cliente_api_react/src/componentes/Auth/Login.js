@@ -101,46 +101,6 @@ const Login = () => {
   return (
     <div className="auth-page">
       <div className="auth-card">
-        {/* Panel decorativo izquierdo */}
-        <aside className="auth-brand-panel">
-          <div className="auth-brand-top">
-            <div className="auth-emblem">
-              <span className="auth-emblem-dot"></span>
-              <span>CRM Clientes</span>
-            </div>
-
-            <h1 className="auth-brand-title">
-              Gestiona tus clientes con <em>elegancia</em>
-            </h1>
-            <p className="auth-brand-subtitle">
-              Accede a tu espacio privado para administrar clientes, productos y
-              pedidos conectados en tiempo real con tu API.
-            </p>
-
-            <div className="auth-gold-divider"></div>
-
-            <ul className="auth-highlights">
-              <li>
-                <span className="auth-bullet-dot"></span>
-                <span>Autenticación segura con JWT</span>
-              </li>
-              <li>
-                <span className="auth-bullet-dot"></span>
-                <span>Control completo de tu cartera de clientes</span>
-              </li>
-              <li>
-                <span className="auth-bullet-dot"></span>
-                <span>Experiencia moderna y fluida</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="auth-brand-footer">
-            <span>CRM Administrador de Clientes &bull; Acceso Seguro</span>
-          </div>
-        </aside>
-
-        {/* Panel de formulario derecho */}
         <section className="auth-form-panel">
           <nav className="auth-tabs" aria-label="Navegación de acceso">
             <Link to="/iniciar-sesion" className="auth-tab active">

@@ -84,25 +84,31 @@
   margin: 0;
 }
 
-/* Tarjeta principal dividida */
+/* Tarjeta principal centrada */
 .auth-card {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 96rem;
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  background: rgba(255, 255, 255, 0.92);
+  max-width: 48rem;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-radius: 2.6rem;
+  border-radius: 2.4rem;
   border: 1px solid rgba(201, 155, 82, 0.35);
   box-shadow:
-    0 28px 70px rgba(107, 41, 66, 0.14),
-    0 4px 18px rgba(201, 155, 82, 0.12),
+    0 24px 60px rgba(107, 41, 66, 0.13),
+    0 4px 16px rgba(201, 155, 82, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
   animation: authFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-card::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  background: linear-gradient(90deg, #964261 0%, #c9738c 50%, #d4ab66 100%);
 }
 
 @keyframes authFadeUp {
@@ -143,12 +149,17 @@
   pointer-events: none;
 }
 
-.auth-brand-top {
+.auth-brand-center {
   position: relative;
   z-index: 1;
+  margin: auto 0;
+  padding: 2.4rem 0;
 }
 
 .auth-emblem {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 1.1rem;
@@ -156,7 +167,6 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(230, 203, 153, 0.42);
-  margin-bottom: 3.4rem;
 }
 
 .auth-emblem-dot {
@@ -185,11 +195,11 @@
 }
 
 .auth-brand-title {
-  font-size: 3.5rem;
-  line-height: 1.16;
+  font-size: 3.8rem;
+  line-height: 1.15;
   font-weight: 600;
   color: #ffffff;
-  margin-bottom: 1.8rem;
+  margin-bottom: 2rem;
   letter-spacing: -0.01em;
 }
 
@@ -200,10 +210,10 @@
 }
 
 .auth-brand-subtitle {
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   line-height: 1.7;
-  color: rgba(255, 244, 246, 0.86);
-  margin: 0 0 3.2rem 0;
+  color: rgba(255, 244, 246, 0.88);
+  margin: 0;
   font-weight: 400;
 }
 
@@ -211,7 +221,7 @@
   width: 6.4rem;
   height: 2px;
   background: linear-gradient(90deg, #e6cb99, rgba(230, 203, 153, 0.15));
-  margin-bottom: 2.8rem;
+  margin-bottom: 2.2rem;
   border-radius: 999px;
 }
 
@@ -263,10 +273,10 @@
 }
 
 /* ==========================================================================
-   Panel Derecho — Formulario
+   Formulario centrado
    ========================================================================== */
 .auth-form-panel {
-  padding: 4.6rem 4.8rem;
+  padding: 4rem 4.2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -310,6 +320,7 @@
 
 .auth-heading {
   margin-bottom: 2.6rem;
+  text-align: center;
 }
 
 .auth-heading h2 {
