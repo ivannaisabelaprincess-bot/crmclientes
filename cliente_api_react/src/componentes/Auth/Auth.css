@@ -1,0 +1,642 @@
+/* ==========================================================================
+   Interfaz de Autenticación — Estilo Rosa & Dorado Elegante
+   Nota: El proyecto base usa html { font-size: 62.5%; } (1rem = 10px).
+   Todos los estilos están encapsulados bajo .auth-page para evitar
+   conflictos con app.css del CRM.
+   ========================================================================== */
+
+:root {
+  --rg-rose-deep: #6b2942;
+  --rg-rose-velvet: #964261;
+  --rg-rose-blush: #c9738c;
+  --rg-rose-soft: #f6dde4;
+  --rg-rose-mist: #fdf5f7;
+  --rg-gold-deep: #a97c38;
+  --rg-gold-main: #c99b52;
+  --rg-gold-champagne: #e6cb99;
+  --rg-gold-pale: #f8eedc;
+  --rg-ink: #38202a;
+  --rg-muted: #7b606a;
+  --rg-placeholder: #b097a0;
+  --rg-border: rgba(201, 155, 82, 0.32);
+  --rg-font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --rg-font-sans: "Plus Jakarta Sans", "Raleway", sans-serif;
+}
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.2rem 2rem;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--rg-font-sans);
+  color: var(--rg-ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(217, 146, 168, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(226, 189, 128, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 80% 12%, rgba(244, 206, 217, 0.45) 0%, transparent 40%),
+    linear-gradient(135deg, #fffafb 0%, #faedf1 52%, #f9f1e6 100%);
+}
+
+/* Destellos suaves de fondo */
+.auth-page::before,
+.auth-page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-page::before {
+  width: 44rem;
+  height: 44rem;
+  top: -14rem;
+  right: -12rem;
+  border: 1px solid rgba(201, 155, 82, 0.22);
+  background: radial-gradient(circle, rgba(230, 203, 153, 0.16) 0%, transparent 70%);
+}
+
+.auth-page::after {
+  width: 38rem;
+  height: 38rem;
+  bottom: -14rem;
+  left: -10rem;
+  border: 1px solid rgba(201, 115, 140, 0.2);
+  background: radial-gradient(circle, rgba(201, 115, 140, 0.14) 0%, transparent 70%);
+}
+
+/* Reset de reglas globales de app.css dentro de .auth-page */
+.auth-page form {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.auth-page h1,
+.auth-page h2,
+.auth-page h3 {
+  font-family: var(--rg-font-serif);
+  margin: 0;
+}
+
+/* Tarjeta principal dividida */
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 96rem;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 2.6rem;
+  border: 1px solid rgba(201, 155, 82, 0.35);
+  box-shadow:
+    0 28px 70px rgba(107, 41, 66, 0.14),
+    0 4px 18px rgba(201, 155, 82, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  animation: authFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes authFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Panel Izquierdo — Editorial Rosa Terciopelo & Dorado Champán
+   ========================================================================== */
+.auth-brand-panel {
+  position: relative;
+  padding: 4.8rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff9f7;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(230, 203, 153, 0.26) 0%, transparent 52%),
+    radial-gradient(circle at 85% 88%, rgba(217, 134, 157, 0.32) 0%, transparent 50%),
+    linear-gradient(155deg, #5b1f37 0%, #863653 48%, #b3627a 100%);
+  overflow: hidden;
+}
+
+/* Marco dorado interior sutil */
+.auth-brand-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1.6rem;
+  border-radius: 1.8rem;
+  border: 1px solid rgba(230, 203, 153, 0.28);
+  pointer-events: none;
+}
+
+.auth-brand-top {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-emblem {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(230, 203, 153, 0.42);
+  margin-bottom: 3.4rem;
+}
+
+.auth-emblem-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3dfb6 0%, #c99b52 100%);
+  box-shadow: 0 0 8px rgba(230, 203, 153, 0.65);
+  flex-shrink: 0;
+}
+
+.auth-bullet-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--rg-gold-champagne);
+  flex-shrink: 0;
+}
+
+.auth-emblem span {
+  font-size: 1.25rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #f8e8c8;
+}
+
+.auth-brand-title {
+  font-size: 3.5rem;
+  line-height: 1.16;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 1.8rem;
+  letter-spacing: -0.01em;
+}
+
+.auth-brand-title em {
+  font-style: italic;
+  color: var(--rg-gold-champagne);
+  font-weight: 500;
+}
+
+.auth-brand-subtitle {
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: rgba(255, 244, 246, 0.86);
+  margin: 0 0 3.2rem 0;
+  font-weight: 400;
+}
+
+.auth-gold-divider {
+  width: 6.4rem;
+  height: 2px;
+  background: linear-gradient(90deg, #e6cb99, rgba(230, 203, 153, 0.15));
+  margin-bottom: 2.8rem;
+  border-radius: 999px;
+}
+
+.auth-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 1.4rem;
+  color: rgba(255, 246, 248, 0.92);
+}
+
+.auth-highlights li i {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(230, 203, 153, 0.16);
+  border: 1px solid rgba(230, 203, 153, 0.36);
+  color: var(--rg-gold-champagne);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.auth-brand-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 3.6rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(230, 203, 153, 0.24);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  color: rgba(248, 232, 200, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* ==========================================================================
+   Panel Derecho — Formulario
+   ========================================================================== */
+.auth-form-panel {
+  padding: 4.6rem 4.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Selector de pestañas Login / Registro */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  background: var(--rg-rose-mist);
+  border: 1px solid rgba(201, 155, 82, 0.24);
+  border-radius: 1.4rem;
+  margin-bottom: 3.2rem;
+}
+
+.auth-tab {
+  text-align: center;
+  padding: 1.1rem 1.4rem;
+  border-radius: 1.05rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--rg-muted);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  font-family: var(--rg-font-sans);
+}
+
+.auth-tab:hover {
+  color: var(--rg-rose-deep);
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: var(--rg-rose-deep);
+  box-shadow:
+    0 4px 14px rgba(107, 41, 66, 0.1),
+    inset 0 0 0 1px rgba(201, 155, 82, 0.35);
+}
+
+.auth-heading {
+  margin-bottom: 2.6rem;
+}
+
+.auth-heading h2 {
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--rg-ink);
+  margin-bottom: 0.7rem;
+}
+
+.auth-heading p {
+  font-size: 1.45rem;
+  color: var(--rg-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Alerta inline */
+.auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 1.3rem 1.6rem;
+  border-radius: 1.2rem;
+  margin-bottom: 2.2rem;
+  font-size: 1.38rem;
+  line-height: 1.45;
+  animation: authFadeUp 0.25s ease both;
+}
+
+.auth-alert i {
+  font-size: 1.6rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.auth-alert-error {
+  background: #fff1f4;
+  border: 1px solid rgba(186, 59, 93, 0.32);
+  color: #8f2242;
+}
+
+.auth-alert-success {
+  background: #f4fbf7;
+  border: 1px solid rgba(64, 152, 108, 0.32);
+  color: #1f6946;
+}
+
+/* Campos de formulario */
+.auth-field {
+  margin-bottom: 2rem;
+}
+
+.auth-label {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rg-rose-deep);
+  margin-bottom: 0.8rem;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: 1.6rem;
+  color: var(--rg-gold-main);
+  font-size: 1.5rem;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 1.4rem 4.6rem 1.4rem 4.4rem;
+  font-size: 1.5rem;
+  font-family: var(--rg-font-sans);
+  color: var(--rg-ink);
+  background: #fffdfd;
+  border: 1.5px solid rgba(201, 155, 82, 0.32);
+  border-radius: 1.3rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.auth-input::placeholder {
+  color: var(--rg-placeholder);
+}
+
+.auth-input:hover {
+  border-color: rgba(201, 115, 140, 0.55);
+}
+
+.auth-input:focus {
+  background: #ffffff;
+  border-color: var(--rg-gold-main);
+  box-shadow: 0 0 0 4px rgba(201, 155, 82, 0.16);
+}
+
+.auth-input-wrap:focus-within .auth-input-icon {
+  color: var(--rg-rose-velvet);
+}
+
+.auth-toggle-pass {
+  position: absolute;
+  right: 1.2rem;
+  background: transparent;
+  border: none;
+  color: var(--rg-muted);
+  cursor: pointer;
+  padding: 0.6rem;
+  border-radius: 0.8rem;
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.auth-toggle-pass:hover {
+  color: var(--rg-rose-deep);
+  background: var(--rg-rose-mist);
+}
+
+.auth-hint {
+  margin-top: 0.65rem;
+  font-size: 1.25rem;
+  color: var(--rg-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.auth-hint.valid {
+  color: #2c7a56;
+}
+
+.auth-hint.invalid {
+  color: #a62b4d;
+}
+
+/* Botón Principal Rosa & Dorado */
+.auth-btn-primary {
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 1.55rem 2.4rem;
+  border: none;
+  border-radius: 1.4rem;
+  font-family: var(--rg-font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, #a64364 0%, #c86d87 52%, #cca059 100%);
+  background-size: 180% 180%;
+  background-position: left center;
+  box-shadow:
+    0 12px 26px rgba(150, 66, 97, 0.28),
+    0 2px 8px rgba(201, 155, 82, 0.25);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.4s ease, opacity 0.2s ease;
+}
+
+.auth-btn-primary:hover:not(:disabled) {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px rgba(150, 66, 97, 0.34),
+    0 4px 12px rgba(201, 155, 82, 0.32);
+}
+
+.auth-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-btn-primary:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+/* Pie de formulario */
+.auth-switch-footer {
+  margin-top: 2.6rem;
+  padding-top: 2.2rem;
+  border-top: 1px solid rgba(201, 155, 82, 0.22);
+  text-align: center;
+  font-size: 1.42rem;
+  color: var(--rg-muted);
+}
+
+.auth-switch-link {
+  color: var(--rg-rose-velvet);
+  font-weight: 700;
+  text-decoration: none;
+  margin-left: 0.5rem;
+  border-bottom: 1.5px solid rgba(201, 155, 82, 0.55);
+  padding-bottom: 0.15rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.auth-switch-link:hover {
+  color: var(--rg-gold-deep);
+  border-color: var(--rg-gold-deep);
+}
+
+/* ==========================================================================
+   Estilos del Header del CRM (Usuario conectado + Cerrar Sesión)
+   ========================================================================== */
+.barra-rose-gold {
+  background: linear-gradient(125deg, #5b1f37 0%, #8b3a58 55%, #b57b5c 100%) !important;
+  border-bottom: 2px solid rgba(230, 203, 153, 0.55);
+  box-shadow: 0 6px 22px rgba(91, 31, 55, 0.18);
+}
+
+.barra-rose-gold h1 {
+  font-family: var(--rg-font-serif) !important;
+  letter-spacing: 0.02em;
+  font-size: 2.8rem;
+  color: #fffaf8 !important;
+}
+
+.header-sesion {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.header-usuario-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(230, 203, 153, 0.45);
+  color: #fff8f2;
+  font-size: 1.45rem;
+  font-family: var(--rg-font-sans);
+}
+
+.header-usuario-badge i {
+  color: var(--rg-gold-champagne);
+}
+
+.btn-cerrar-sesion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 203, 153, 0.7);
+  background: linear-gradient(135deg, rgba(230, 203, 153, 0.22), rgba(201, 155, 82, 0.32));
+  color: #ffffff;
+  font-family: var(--rg-font-sans);
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-cerrar-sesion:hover {
+  background: linear-gradient(135deg, #e6cb99 0%, #c99b52 100%);
+  color: #4f1c31;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================================================
+   Estilos SweetAlert2 en tema Rosa & Dorado
+   ========================================================================== */
+.swal-rose-gold-popup {
+  border-radius: 2rem !important;
+  border: 1px solid rgba(201, 155, 82, 0.45) !important;
+  font-family: var(--rg-font-sans) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fdf6f8 100%) !important;
+}
+
+.swal-rose-gold-title {
+  font-family: var(--rg-font-serif) !important;
+  color: var(--rg-rose-deep) !important;
+}
+
+.swal-rose-gold-confirm {
+  background: linear-gradient(135deg, #a64364 0%, #c99b52 100%) !important;
+  border-radius: 1.1rem !important;
+  font-family: var(--rg-font-sans) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px rgba(150, 66, 97, 0.25) !important;
+}
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+@media (max-width: 860px) {
+  .auth-card {
+    grid-template-columns: 1fr;
+    max-width: 52rem;
+  }
+
+  .auth-brand-panel {
+    padding: 3.2rem 2.8rem;
+  }
+
+  .auth-brand-title {
+    font-size: 2.8rem;
+  }
+
+  .auth-highlights,
+  .auth-brand-footer {
+    display: none;
+  }
+
+  .auth-form-panel {
+    padding: 3.4rem 2.6rem;
+  }
+}
