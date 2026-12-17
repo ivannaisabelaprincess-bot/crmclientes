@@ -1,6 +1,6 @@
 :root {
-    --fontTexto:  'Raleway', sans-serif;
-    --fontHeading: 'Staatliches', cursive;
+    --fontTexto: 'Plus Jakarta Sans', 'Raleway', sans-serif;
+    --fontHeading: 'Playfair Display', Georgia, serif;
 
     /** Colores **/
     --azul : #00487C;
@@ -35,11 +35,14 @@ a {
 /** GLOBALES **/
 h1{
     font-family: var(--fontHeading);
+    font-weight: 600;
+    color: #7c324e;
 }
 h2 {
-    font-family: var(--fontTexto);
-    color: var(--grisOscuro);
-    font-size: 3rem;
+    font-family: var(--fontHeading);
+    font-weight: 600;
+    color: #7c324e;
+    font-size: 2.8rem;
 }
 .contenedor {
     max-width: 1400px;
