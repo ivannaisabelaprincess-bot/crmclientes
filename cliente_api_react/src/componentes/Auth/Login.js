@@ -70,7 +70,6 @@ const Login = () => {
         return;
       }
 
-      // Guardar el token JWT en contexto y localStorage
       guardarSesion(data.token);
 
       await Swal.fire({

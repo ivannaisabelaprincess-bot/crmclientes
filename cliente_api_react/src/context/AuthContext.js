@@ -13,8 +13,7 @@ function decodificarToken(token) {
         .join("")
     );
     const payload = JSON.parse(jsonPayload);
-
-    // Verificar expiración si el token incluye exp
+    
     if (payload.exp && payload.exp * 1000 < Date.now()) {
       return null;
     }
